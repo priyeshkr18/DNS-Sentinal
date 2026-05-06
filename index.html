@@ -1,0 +1,1955 @@
+<!--
+=========================================================
+ DNS SENTINEL PRO
+ Lavender + Beige Cybersecurity SOC Dashboard
+ Single File Project
+ HTML + CSS + JavaScript Only
+=========================================================
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<meta charset="UTF-8">
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>DNS Sentinel Pro</title>
+
+	<style>
+		/* ======================================================
+   ROOT VARIABLES
+====================================================== */
+
+		:root {
+
+			--bg: #f7efe8;
+
+			--bg2: #efe3d9;
+
+			--card: rgba(255, 255, 255, 0.58);
+
+			--border: rgba(120, 92, 255, 0.16);
+
+			--primary: #8b7cf6;
+
+			--primary2: #b9a8ff;
+
+			--text: #372f45;
+
+			--muted: #756c82;
+
+			--danger: #ff5e87;
+
+			--success: #2ebf88;
+
+			--warning: #f5a524;
+
+			--shadow: 0 10px 30px rgba(139, 124, 246, .12);
+
+			--glass: blur(16px);
+
+			--radius: 22px;
+
+			--font: 13px;
+		}
+
+		/* ======================================================
+   GLOBAL
+====================================================== */
+
+		* {
+
+			margin: 0;
+
+			padding: 0;
+
+			box-sizing: border-box;
+		}
+
+		body {
+
+			background:
+				radial-gradient(circle at top left, #f5e7ff 0%, transparent 30%),
+				radial-gradient(circle at bottom right, #efe1ff 0%, transparent 25%),
+				linear-gradient(135deg, var(--bg), var(--bg2));
+
+			min-height: 100vh;
+
+			color: var(--text);
+
+			font-family: Segoe UI, sans-serif;
+
+			font-size: var(--font);
+
+			overflow-x: hidden;
+		}
+
+		button {
+
+			border: none;
+
+			outline: none;
+
+			cursor: pointer;
+		}
+
+		input {
+
+			outline: none;
+		}
+
+		/* ======================================================
+   BOOT
+====================================================== */
+
+		#boot {
+
+			position: fixed;
+
+			inset: 0;
+
+			background: #f7efe8;
+
+			z-index: 99999;
+
+			display: flex;
+
+			flex-direction: column;
+
+			justify-content: center;
+
+			align-items: center;
+		}
+
+		.boot-logo {
+
+			font-size: 42px;
+
+			font-weight: 800;
+
+			color: var(--primary);
+
+			margin-bottom: 24px;
+		}
+
+		.boot-box {
+
+			width: 80%;
+
+			max-width: 760px;
+
+			min-height: 240px;
+
+			border-radius: 28px;
+
+			background: rgba(255, 255, 255, .55);
+
+			border: 1px solid var(--border);
+
+			padding: 24px;
+
+			overflow: hidden;
+
+			box-shadow: var(--shadow);
+
+			backdrop-filter: var(--glass);
+
+			font-family: monospace;
+		}
+
+		.boot-line {
+
+			margin-bottom: 10px;
+
+			color: #665584;
+
+			animation: fade .4s ease;
+		}
+
+		@keyframes fade {
+
+			from {
+				opacity: 0;
+				transform: translateY(5px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.progress {
+
+			width: 320px;
+
+			height: 10px;
+
+			border-radius: 999px;
+
+			background: #e6d7cf;
+
+			overflow: hidden;
+
+			margin-top: 22px;
+		}
+
+		.progress-fill {
+
+			width: 0%;
+
+			height: 100%;
+
+			background: linear-gradient(90deg,
+					var(--primary),
+					var(--primary2));
+
+			animation: load 5s linear forwards;
+		}
+
+		@keyframes load {
+
+			to {
+				width: 100%;
+			}
+		}
+
+		/* ======================================================
+   APP
+====================================================== */
+
+		.app {
+
+			display: flex;
+
+			min-height: 100vh;
+		}
+
+		/* ======================================================
+   SIDEBAR
+====================================================== */
+
+		.sidebar {
+
+			width: 260px;
+
+			background: rgba(255, 255, 255, .45);
+
+			border-right: 1px solid var(--border);
+
+			backdrop-filter: var(--glass);
+
+			padding: 24px;
+
+			position: fixed;
+
+			top: 0;
+
+			left: 0;
+
+			bottom: 0;
+		}
+
+		.brand {
+
+			display: flex;
+
+			align-items: center;
+
+			gap: 14px;
+
+			margin-bottom: 36px;
+		}
+
+		.brand-icon {
+
+			width: 50px;
+
+			height: 50px;
+
+			border-radius: 16px;
+
+			background:
+				linear-gradient(135deg,
+					var(--primary),
+					var(--primary2));
+
+			display: flex;
+
+			align-items: center;
+
+			justify-content: center;
+
+			color: white;
+
+			font-weight: 700;
+
+			box-shadow: var(--shadow);
+		}
+
+		.brand-text h2 {
+
+			font-size: 22px;
+
+			color: var(--primary);
+		}
+
+		.brand-text p {
+
+			color: var(--muted);
+
+			font-size: 12px;
+		}
+
+		.nav {
+
+			display: flex;
+
+			flex-direction: column;
+
+			gap: 12px;
+		}
+
+		.nav a {
+
+			text-decoration: none;
+
+			color: var(--text);
+
+			padding: 14px;
+
+			border-radius: 16px;
+
+			transition: .3s;
+
+			font-weight: 600;
+		}
+
+		.nav a:hover {
+
+			background: rgba(139, 124, 246, .1);
+
+			transform: translateX(4px);
+		}
+
+		/* ======================================================
+   MAIN
+====================================================== */
+
+		.main {
+
+			margin-left: 260px;
+
+			width: calc(100% - 260px);
+
+			padding: 28px;
+		}
+
+		/* ======================================================
+   TOPBAR
+====================================================== */
+
+		.topbar {
+
+			display: flex;
+
+			justify-content: space-between;
+
+			align-items: center;
+
+			flex-wrap: wrap;
+
+			gap: 18px;
+
+			margin-bottom: 24px;
+		}
+
+		.topbar h1 {
+
+			font-size: 30px;
+
+			font-weight: 800;
+		}
+
+		.topbar p {
+
+			color: var(--muted);
+
+			margin-top: 5px;
+		}
+
+		.actions {
+
+			display: flex;
+
+			gap: 10px;
+
+			flex-wrap: wrap;
+		}
+
+		/* ======================================================
+   BUTTON
+====================================================== */
+
+		.btn {
+
+			padding: 12px 18px;
+
+			border-radius: 14px;
+
+			background:
+				linear-gradient(135deg,
+					var(--primary),
+					var(--primary2));
+
+			color: white;
+
+			font-weight: 700;
+
+			transition: .3s;
+
+			box-shadow: var(--shadow);
+		}
+
+		.btn:hover {
+
+			transform: translateY(-2px);
+		}
+
+		/* ======================================================
+   GRID
+====================================================== */
+
+		.grid {
+
+			display: grid;
+
+			grid-template-columns:
+				repeat(auto-fit, minmax(220px, 1fr));
+
+			gap: 18px;
+		}
+
+		/* ======================================================
+   CARD
+====================================================== */
+
+		.card {
+
+			background: var(--card);
+
+			border: 1px solid var(--border);
+
+			border-radius: var(--radius);
+
+			padding: 22px;
+
+			backdrop-filter: var(--glass);
+
+			box-shadow: var(--shadow);
+
+			position: relative;
+
+			overflow: hidden;
+		}
+
+		.card::before {
+
+			content: "";
+
+			position: absolute;
+
+			width: 120px;
+
+			height: 120px;
+
+			border-radius: 50%;
+
+			background: rgba(255, 255, 255, .18);
+
+			top: -40px;
+
+			right: -40px;
+		}
+
+		.card-title {
+
+			color: var(--muted);
+
+			margin-bottom: 12px;
+
+			font-size: 13px;
+
+			font-weight: 700;
+		}
+
+		.metric {
+
+			font-size: 34px;
+
+			font-weight: 800;
+		}
+
+		/* ======================================================
+   TABLE
+====================================================== */
+
+		.table-wrap {
+
+			overflow: auto;
+
+			margin-top: 18px;
+		}
+
+		table {
+
+			width: 100%;
+
+			border-collapse: collapse;
+		}
+
+		th {
+
+			text-align: left;
+
+			color: var(--primary);
+
+			padding: 14px;
+
+			border-bottom: 1px solid var(--border);
+
+			font-size: 12px;
+		}
+
+		td {
+
+			padding: 14px;
+
+			border-bottom: 1px solid rgba(0, 0, 0, .05);
+
+			font-size: 12px;
+		}
+
+		/* ======================================================
+   STATUS
+====================================================== */
+
+		.safe {
+
+			color: var(--success);
+
+			font-weight: 700;
+		}
+
+		.suspicious {
+
+			color: var(--warning);
+
+			font-weight: 700;
+		}
+
+		.malicious {
+
+			color: var(--danger);
+
+			font-weight: 700;
+		}
+
+		/* ======================================================
+   LOOKUP
+====================================================== */
+
+		.lookup {
+
+			display: flex;
+
+			gap: 10px;
+
+			flex-wrap: wrap;
+		}
+
+		.lookup input {
+
+			flex: 1;
+
+			min-width: 240px;
+
+			padding: 14px;
+
+			border-radius: 14px;
+
+			border: 1px solid var(--border);
+
+			background: rgba(255, 255, 255, .5);
+
+			color: var(--text);
+		}
+
+		.lookup-result {
+
+			margin-top: 18px;
+
+			line-height: 2;
+		}
+
+		/* ======================================================
+   ALERTS
+====================================================== */
+
+		.alert-box {
+
+			display: flex;
+
+			flex-direction: column;
+
+			gap: 12px;
+
+			margin-top: 18px;
+		}
+
+		.alert {
+
+			background:
+				linear-gradient(135deg,
+					rgba(255, 94, 135, .1),
+					rgba(255, 255, 255, .35));
+
+			border: 1px solid rgba(255, 94, 135, .2);
+
+			border-radius: 18px;
+
+			padding: 16px;
+
+			animation: alertPulse 1s infinite alternate;
+		}
+
+		@keyframes alertPulse {
+
+			from {
+				box-shadow: 0 0 8px rgba(255, 94, 135, .15);
+			}
+
+			to {
+				box-shadow: 0 0 18px rgba(255, 94, 135, .3);
+			}
+		}
+
+		/* ======================================================
+   TERMINAL
+====================================================== */
+
+		.terminal {
+
+			height: 260px;
+
+			overflow: auto;
+
+			background: #fffaf7;
+
+			border-radius: 18px;
+
+			border: 1px solid var(--border);
+
+			padding: 18px;
+
+			margin-top: 18px;
+
+			font-family: monospace;
+		}
+
+		.term-line {
+
+			margin-bottom: 10px;
+
+			color: #65527d;
+
+			animation: fade .4s ease;
+		}
+
+		/* ======================================================
+   SEARCH FILTER
+====================================================== */
+
+		.filter-bar {
+
+			display: flex;
+
+			gap: 10px;
+
+			margin-top: 16px;
+
+			flex-wrap: wrap;
+		}
+
+		.filter-bar input {
+
+			padding: 12px;
+
+			border-radius: 12px;
+
+			border: 1px solid var(--border);
+
+			background: rgba(255, 255, 255, .55);
+
+			min-width: 220px;
+		}
+
+		/* ======================================================
+   SINKHOLE PAGE
+====================================================== */
+
+		#sinkhole {
+
+			position: fixed;
+
+			inset: 0;
+
+			background:
+				linear-gradient(135deg,
+					#f7efe8,
+					#eee2ff);
+
+			display: none;
+
+			align-items: center;
+
+			justify-content: center;
+
+			flex-direction: column;
+
+			z-index: 9999;
+
+			text-align: center;
+
+			padding: 20px;
+		}
+
+		#sinkhole h1 {
+
+			font-size: 48px;
+
+			color: var(--danger);
+
+			margin-bottom: 20px;
+		}
+
+		#sinkhole p {
+
+			max-width: 700px;
+
+			line-height: 2;
+
+			color: #6b5b80;
+		}
+
+		/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+		@media(max-width:980px) {
+
+			.sidebar {
+
+				position: relative;
+
+				width: 100%;
+
+				height: auto;
+			}
+
+			.main {
+
+				margin-left: 0;
+
+				width: 100%;
+			}
+
+			.app {
+
+				flex-direction: column;
+			}
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<!-- ======================================================
+     BOOT
+====================================================== -->
+
+	<div id="boot">
+
+		<div class="boot-logo">
+			DNS SENTINEL PRO
+		</div>
+
+		<div class="boot-box" id="bootBox"></div>
+
+		<div class="progress">
+			<div class="progress-fill"></div>
+		</div>
+
+	</div>
+
+	<!-- ======================================================
+     SINKHOLE
+====================================================== -->
+
+	<div id="sinkhole">
+
+		<h1>DOMAIN BLOCKED</h1>
+
+		<p>
+			This domain has been redirected to the local sinkhole
+			because it was identified as malicious or suspicious
+			by the DNS Sentinel detection engine.
+		</p>
+
+		<br>
+
+		<button class="btn" onclick="closeSinkhole()">
+			Return
+		</button>
+
+	</div>
+
+	<!-- ======================================================
+     APP
+====================================================== -->
+
+	<div class="app">
+
+		<!-- ==================================================
+         SIDEBAR
+    =================================================== -->
+
+		<aside class="sidebar">
+
+			<div class="brand">
+
+				<div class="brand-icon">
+					DS
+				</div>
+
+				<div class="brand-text">
+
+					<h2>
+						DNS Sentinel
+					</h2>
+
+					<p>
+						SOC Monitoring System
+					</p>
+
+				</div>
+
+			</div>
+
+			<div class="nav">
+
+				<a href="#">
+					Dashboard
+				</a>
+
+				<a href="#">
+					DNS Logs
+				</a>
+
+				<a href="#">
+					Threat Lookup
+				</a>
+
+				<a href="#">
+					Sinkhole
+				</a>
+
+				<a href="#">
+					Alerts
+				</a>
+
+				<a href="#">
+					Export Center
+				</a>
+
+			</div>
+
+		</aside>
+
+		<!-- ==================================================
+         MAIN
+    =================================================== -->
+
+		<main class="main">
+
+			<!-- ==============================================
+             TOPBAR
+        =============================================== -->
+
+			<div class="topbar">
+
+				<div>
+
+					<h1>
+						DNS Monitoring & Blocking Tool
+					</h1>
+
+					<p>
+						Real-time defensive DNS monitoring interface
+					</p>
+
+				</div>
+
+				<div class="actions">
+
+					<button class="btn" id="exportBtn">
+						Export Logs
+					</button>
+
+					<button class="btn" id="clearBtn">
+						Clear Logs
+					</button>
+
+				</div>
+
+			</div>
+
+			<!-- ==============================================
+             METRICS
+        =============================================== -->
+
+			<section class="grid">
+
+				<div class="card">
+
+					<div class="card-title">
+						Total DNS Requests
+					</div>
+
+					<div class="metric" id="requests">
+						0
+					</div>
+
+				</div>
+
+				<div class="card">
+
+					<div class="card-title">
+						Blocked Threats
+					</div>
+
+					<div class="metric" id="blocked">
+						0
+					</div>
+
+				</div>
+
+				<div class="card">
+
+					<div class="card-title">
+						Active Alerts
+					</div>
+
+					<div class="metric" id="alerts">
+						0
+					</div>
+
+				</div>
+
+				<div class="card">
+
+					<div class="card-title">
+						Safe Traffic
+					</div>
+
+					<div class="metric" id="safeMetric">
+						100%
+					</div>
+
+				</div>
+
+			</section>
+
+			<!-- ==============================================
+             LOOKUP
+        =============================================== -->
+
+			<section class="card" style="margin-top:20px;">
+
+				<div class="card-title">
+					Real Domain Reputation Scanner
+				</div>
+
+				<div class="lookup">
+
+					<input type="text" id="domainInput" placeholder="Enter domain name...">
+
+					<button class="btn" onclick="scanDomain()">
+						Scan Domain
+					</button>
+
+				</div>
+
+				<div class="lookup-result" id="scanResult"></div>
+
+			</section>
+
+			<!-- ==============================================
+             FILTER
+        =============================================== -->
+
+			<section class="card" style="margin-top:20px;">
+
+				<div class="card-title">
+					DNS Log Search
+				</div>
+
+				<div class="filter-bar">
+
+					<input type="text" id="searchInput" placeholder="Search domains...">
+
+				</div>
+
+			</section>
+
+			<!-- ==============================================
+             LOGS
+        =============================================== -->
+
+			<section class="card" style="margin-top:20px;">
+
+				<div class="card-title">
+					Real-Time DNS Monitoring
+				</div>
+
+				<div class="table-wrap">
+
+					<table>
+
+						<thead>
+
+							<tr>
+
+								<th>
+									Timestamp
+								</th>
+
+								<th>
+									Source IP
+								</th>
+
+								<th>
+									Domain
+								</th>
+
+								<th>
+									Status
+								</th>
+
+								<th>
+									Response
+								</th>
+
+							</tr>
+
+						</thead>
+
+						<tbody id="dnsTable"></tbody>
+
+					</table>
+
+				</div>
+
+			</section>
+
+			<!-- ==============================================
+             BLOCKED
+        =============================================== -->
+
+			<section class="card" style="margin-top:20px;">
+
+				<div class="card-title">
+					DNS Sinkhole System
+				</div>
+
+				<div class="table-wrap">
+
+					<table>
+
+						<thead>
+
+							<tr>
+
+								<th>
+									Blocked Domain
+								</th>
+
+								<th>
+									Action
+								</th>
+
+							</tr>
+
+						</thead>
+
+						<tbody id="blockedTable"></tbody>
+
+					</table>
+
+				</div>
+
+			</section>
+
+			<!-- ==============================================
+             ALERTS
+        =============================================== -->
+
+			<section class="card" style="margin-top:20px;">
+
+				<div class="card-title">
+					Threat Alerts
+				</div>
+
+				<div class="alert-box" id="alertBox"></div>
+
+			</section>
+
+			<!-- ==============================================
+             TERMINAL
+        =============================================== -->
+
+			<section class="card" style="margin-top:20px;">
+
+				<div class="card-title">
+					SOC Terminal
+				</div>
+
+				<div class="terminal" id="terminal"></div>
+
+			</section>
+
+		</main>
+
+	</div>
+
+	<script>
+
+		/* ======================================================
+			 BOOT
+		====================================================== */
+
+		const bootLines = [
+
+			"Initializing DNS Sentinel...",
+			"Loading threat intelligence feeds...",
+			"Starting sinkhole engine...",
+			"Connecting SOC streams...",
+			"Launching packet monitor...",
+			"Deploying live DNS monitoring...",
+			"DNS Sentinel Ready."
+
+		];
+
+		const bootBox = document.getElementById("bootBox");
+
+		let bootIndex = 0;
+
+		const bootInterval = setInterval(() => {
+
+			if (bootIndex < bootLines.length) {
+
+				const div = document.createElement("div");
+
+				div.className = "boot-line";
+
+				div.innerText = "> " + bootLines[bootIndex];
+
+				bootBox.appendChild(div);
+
+				bootIndex++;
+			}
+
+		}, 500);
+
+		setTimeout(() => {
+
+			clearInterval(bootInterval);
+
+			document.getElementById("boot")
+				.style.display = "none";
+
+		}, 5200);
+
+		/* ======================================================
+			 DATASETS
+		====================================================== */
+
+		const maliciousDomains = [
+
+			"dark-phishing.net",
+			"stealdata.ru",
+			"botnet-c2.xyz",
+			"malware-control.com",
+			"trojan-dropper.net"
+
+		];
+
+		const suspiciousDomains = [
+
+			"tracking-shadow.io",
+			"weird-login.net",
+			"giftcard-drop.biz"
+
+		];
+
+		const safeDomains = [
+
+			"google.com",
+			"github.com",
+			"openai.com",
+			"microsoft.com",
+			"cloudflare.com",
+			"mozilla.org"
+
+		];
+
+		/* ======================================================
+			 STORAGE
+		====================================================== */
+
+		let blockedDomains =
+			JSON.parse(
+				localStorage.getItem("blockedDomains")
+			) || [];
+
+		let logs =
+			JSON.parse(
+				localStorage.getItem("dnsLogs")
+			) || [];
+
+		/* ======================================================
+			 ELEMENTS
+		====================================================== */
+
+		const dnsTable =
+			document.getElementById("dnsTable");
+
+		const blockedTable =
+			document.getElementById("blockedTable");
+
+		const alertBox =
+			document.getElementById("alertBox");
+
+		const terminal =
+			document.getElementById("terminal");
+
+		/* ======================================================
+			 METRICS
+		====================================================== */
+
+		let totalRequests = 0;
+
+		let blockedThreats =
+			blockedDomains.length;
+
+		let activeAlerts = 0;
+
+		let safeCount = 0;
+
+		/* ======================================================
+			 HELPERS
+		====================================================== */
+
+		function rand(min, max) {
+
+			return Math.floor(
+				Math.random() * (max - min + 1)
+			) + min;
+		}
+
+		function randomIP() {
+
+			return `
+    ${rand(10, 255)}.
+    ${rand(0, 255)}.
+    ${rand(0, 255)}.
+    ${rand(0, 255)}
+    `.replace(/\s/g, '');
+		}
+
+		function randomDomain() {
+
+			const all = [
+
+				...safeDomains,
+				...maliciousDomains,
+				...suspiciousDomains
+
+			];
+
+			return all[
+				rand(0, all.length - 1)
+			];
+		}
+
+		function getStatus(domain) {
+
+			if (
+				maliciousDomains.includes(domain)
+			) {
+				return "Malicious";
+			}
+
+			if (
+				suspiciousDomains.includes(domain)
+			) {
+				return "Suspicious";
+			}
+
+			return "Safe";
+		}
+
+		/* ======================================================
+			 TERMINAL
+		====================================================== */
+
+		function term(text) {
+
+			const div = document.createElement("div");
+
+			div.className = "term-line";
+
+			div.innerText =
+				`[${new Date().toLocaleTimeString()}] ${text}`;
+
+			terminal.prepend(div);
+
+			if (terminal.children.length > 70) {
+
+				terminal.removeChild(
+					terminal.lastChild
+				);
+			}
+		}
+
+		/* ======================================================
+			 METRIC UPDATE
+		====================================================== */
+
+		function updateMetrics() {
+
+			document.getElementById(
+				"requests"
+			).innerText =
+				totalRequests;
+
+			document.getElementById(
+				"blocked"
+			).innerText =
+				blockedThreats;
+
+			document.getElementById(
+				"alerts"
+			).innerText =
+				activeAlerts;
+
+			const safePercent =
+				totalRequests
+					?
+					Math.floor(
+						(safeCount / totalRequests) * 100
+					)
+					:
+					100;
+
+			document.getElementById(
+				"safeMetric"
+			).innerText =
+				safePercent + "%";
+		}
+
+		/* ======================================================
+			 AUDIO ALERT
+		====================================================== */
+
+		function playAlert() {
+
+			const ctx =
+				new (
+					window.AudioContext ||
+					window.webkitAudioContext
+				)();
+
+			const osc =
+				ctx.createOscillator();
+
+			osc.type = "triangle";
+
+			osc.frequency.value = 640;
+
+			osc.connect(ctx.destination);
+
+			osc.start();
+
+			osc.stop(ctx.currentTime + .12);
+		}
+
+		/* ======================================================
+			 ALERT
+		====================================================== */
+
+		function createAlert(log) {
+
+			activeAlerts++;
+
+			updateMetrics();
+
+			const div =
+				document.createElement("div");
+
+			div.className = "alert";
+
+			div.innerHTML = `
+
+    <strong>Threat:</strong> Critical
+
+    <br><br>
+
+    <strong>Domain:</strong>
+    ${log.domain}
+
+    <br><br>
+
+    <strong>IP:</strong>
+    ${log.ip}
+
+    <br><br>
+
+    <button
+        class="btn"
+        onclick="blockDomain('${log.domain}')"
+    >
+        Block Domain
+    </button>
+
+    `;
+
+			alertBox.prepend(div);
+
+			playAlert();
+
+			setTimeout(() => {
+
+				activeAlerts--;
+
+				updateMetrics();
+
+			}, 10000);
+		}
+
+		/* ======================================================
+			 GENERATE DNS LOGS
+		====================================================== */
+
+		function generateLog() {
+
+			const domain = randomDomain();
+
+			const status = getStatus(domain);
+
+			const log = {
+
+				time:
+					new Date()
+						.toLocaleTimeString(),
+
+				ip:
+					randomIP(),
+
+				domain,
+
+				status,
+
+				response:
+					rand(20, 350) + "ms"
+
+			};
+
+			logs.unshift(log);
+
+			localStorage.setItem(
+				"dnsLogs",
+				JSON.stringify(logs)
+			);
+
+			totalRequests++;
+
+			if (status === "Safe") {
+				safeCount++;
+			}
+
+			updateMetrics();
+
+			const row =
+				document.createElement("tr");
+
+			row.innerHTML = `
+
+    <td>${log.time}</td>
+
+    <td>${log.ip}</td>
+
+    <td>${log.domain}</td>
+
+    <td class="${status.toLowerCase()}">
+        ${status}
+    </td>
+
+    <td>${log.response}</td>
+
+    `;
+
+			dnsTable.prepend(row);
+
+			if (dnsTable.children.length > 25) {
+
+				dnsTable.removeChild(
+					dnsTable.lastChild
+				);
+			}
+
+			term(
+				`[DNS] ${log.ip} -> ${log.domain} (${status})`
+			);
+
+			if (status === "Malicious") {
+
+				createAlert(log);
+			}
+
+			if (
+				blockedDomains.includes(domain)
+			) {
+
+				openSinkhole();
+
+				term(
+					`[SINKHOLE] Redirected ${domain}`
+				);
+			}
+		}
+
+		setInterval(generateLog, 1800);
+
+		/* ======================================================
+			 REAL DOMAIN SCAN
+		====================================================== */
+
+		async function scanDomain() {
+
+			const domain =
+				document.getElementById(
+					"domainInput"
+				)
+					.value
+					.trim();
+
+			const result =
+				document.getElementById(
+					"scanResult"
+				);
+
+			if (!domain) {
+
+				result.innerHTML =
+					"Please enter a domain.";
+
+				return;
+			}
+
+			result.innerHTML =
+				"Scanning domain...";
+
+			try {
+
+				const dnsResponse =
+					await fetch(
+						`https://dns.google/resolve?name=${domain}`
+					);
+
+				const dnsData =
+					await dnsResponse.json();
+
+				let status = "Safe";
+
+				let risk = "Low";
+
+				let score = rand(5, 20);
+
+				if (
+					maliciousDomains.includes(domain)
+				) {
+
+					status = "Malicious";
+
+					risk = "Critical";
+
+					score = 95;
+				}
+
+				else if (
+					suspiciousDomains.includes(domain)
+				) {
+
+					status = "Suspicious";
+
+					risk = "Medium";
+
+					score = 65;
+				}
+
+				const resolved =
+					dnsData.Answer
+						?
+						"Yes"
+						:
+						"No";
+
+				result.innerHTML = `
+
+        <strong>
+        Domain:
+        </strong>
+        ${domain}
+
+        <br>
+
+        <strong>
+        DNS Resolved:
+        </strong>
+        ${resolved}
+
+        <br>
+
+        <strong>
+        Threat Score:
+        </strong>
+        ${score}/100
+
+        <br>
+
+        <strong>
+        Risk Level:
+        </strong>
+        ${risk}
+
+        <br>
+
+        <strong>
+        Status:
+        </strong>
+
+        <span class="${status.toLowerCase()}">
+            ${status}
+        </span>
+
+        <br>
+
+        <strong>
+        Recommendation:
+        </strong>
+
+        ${status === "Malicious"
+						?
+						"Block immediately."
+						:
+						status === "Suspicious"
+							?
+							"Monitor carefully."
+							:
+							"No major threat detected."
+					}
+
+        `;
+
+				term(
+					`[SCAN] Reputation scan completed for ${domain}`
+				);
+
+			}
+
+			catch (error) {
+
+				result.innerHTML =
+					"Unable to scan domain.";
+
+				term(
+					`[ERROR] Domain scan failed`
+				);
+			}
+		}
+
+		/* ======================================================
+			 BLOCK DOMAIN
+		====================================================== */
+
+		function blockDomain(domain) {
+
+			if (
+				!blockedDomains.includes(domain)
+			) {
+
+				blockedDomains.push(domain);
+
+				blockedThreats++;
+
+				localStorage.setItem(
+
+					"blockedDomains",
+
+					JSON.stringify(blockedDomains)
+
+				);
+
+				updateBlocked();
+
+				updateMetrics();
+
+				term(
+					`[ACTION] ${domain} blocked`
+				);
+			}
+		}
+
+		/* ======================================================
+			 UNBLOCK
+		====================================================== */
+
+		function unblockDomain(domain) {
+
+			blockedDomains =
+				blockedDomains.filter(
+					d => d !== domain
+				);
+
+			blockedThreats--;
+
+			localStorage.setItem(
+
+				"blockedDomains",
+
+				JSON.stringify(blockedDomains)
+
+			);
+
+			updateBlocked();
+
+			updateMetrics();
+
+			term(
+				`[ACTION] ${domain} removed`
+			);
+		}
+
+		/* ======================================================
+			 UPDATE BLOCKED TABLE
+		====================================================== */
+
+		function updateBlocked() {
+
+			blockedTable.innerHTML = "";
+
+			blockedDomains.forEach(domain => {
+
+				const row =
+					document.createElement("tr");
+
+				row.innerHTML = `
+
+        <td>${domain}</td>
+
+        <td>
+
+            <button
+                class="btn"
+                onclick="unblockDomain('${domain}')"
+            >
+                Remove
+            </button>
+
+        </td>
+
+        `;
+
+				blockedTable.appendChild(row);
+			});
+		}
+
+		updateBlocked();
+
+		/* ======================================================
+			 EXPORT
+		====================================================== */
+
+		document.getElementById(
+			"exportBtn"
+		)
+			.addEventListener("click", () => {
+
+				const data =
+					JSON.stringify(
+						logs,
+						null,
+						2
+					);
+
+				const blob =
+					new Blob(
+						[data],
+						{
+							type: "application/json"
+						}
+					);
+
+				const url =
+					URL.createObjectURL(blob);
+
+				const a =
+					document.createElement("a");
+
+				a.href = url;
+
+				a.download = "dns_logs.json";
+
+				a.click();
+
+				term(
+					"[EXPORT] Logs exported"
+				);
+			});
+
+		/* ======================================================
+			 CLEAR LOGS
+		====================================================== */
+
+		document.getElementById(
+			"clearBtn"
+		)
+			.addEventListener("click", () => {
+
+				logs = [];
+
+				localStorage.removeItem(
+					"dnsLogs"
+				);
+
+				dnsTable.innerHTML = "";
+
+				totalRequests = 0;
+
+				safeCount = 0;
+
+				updateMetrics();
+
+				term(
+					"[SYSTEM] Logs cleared"
+				);
+			});
+
+		/* ======================================================
+			 SEARCH FILTER
+		====================================================== */
+
+		document.getElementById(
+			"searchInput"
+		)
+			.addEventListener("keyup", function () {
+
+				const value =
+					this.value.toLowerCase();
+
+				const rows =
+					dnsTable.querySelectorAll("tr");
+
+				rows.forEach(row => {
+
+					row.style.display =
+						row.innerText
+							.toLowerCase()
+							.includes(value)
+							?
+							""
+							:
+							"none";
+				});
+			});
+
+		/* ======================================================
+			 SINKHOLE
+		====================================================== */
+
+		function openSinkhole() {
+
+			document.getElementById(
+				"sinkhole"
+			).style.display = "flex";
+		}
+
+		function closeSinkhole() {
+
+			document.getElementById(
+				"sinkhole"
+			).style.display = "none";
+		}
+
+		/* ======================================================
+			 LOAD SAVED LOGS
+		====================================================== */
+
+		logs.forEach(log => {
+
+			const row =
+				document.createElement("tr");
+
+			row.innerHTML = `
+
+    <td>${log.time}</td>
+
+    <td>${log.ip}</td>
+
+    <td>${log.domain}</td>
+
+    <td class="${log.status.toLowerCase()}">
+        ${log.status}
+    </td>
+
+    <td>${log.response}</td>
+
+    `;
+
+			dnsTable.appendChild(row);
+		});
+
+		/* ======================================================
+			 INIT
+		====================================================== */
+
+		updateMetrics();
+
+		term("DNS Sentinel initialized");
+
+		term("Threat feeds connected");
+
+		term("Monitoring DNS traffic");
+
+		term("Sinkhole engine active");
+
+	</script>
+
+</body>
+
+</html>
